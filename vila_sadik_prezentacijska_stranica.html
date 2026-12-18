@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="bs" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vila Sadik | Vaša privatna oaza uz rijeku Vrbas – Babin Potok, Donji Vakuf</title>
+
+    <!-- Google Fonts: Playfair Display (naslovi) & Poppins (tekst) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Custom Konfiguracija -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: '#1c252c',
+                        'forest-dark': '#141a20',
+                        cream: '#f9f8f6',
+                        gold: '#c87d55',
+                        'gold-hover': '#b36b44',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Poppins"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Font Awesome Ikone -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Glatke animacije pri skrolovanju */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero pozadinski suptilni zoom */
+        @keyframes slowZoom {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.06); }
+        }
+        .hero-bg {
+            animation: slowZoom 22s ease-in-out infinite alternate;
+        }
+
+        /* Stilizacija scrollbar-a */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f9f8f6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1c252c;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #c87d55;
+        }
+    </style>
+</head>
+<body class="bg-cream text-gray-800 font-sans antialiased selection:bg-gold selection:text-white overflow-x-hidden">
+
+    <!-- 1. NAVIGACIJA (STICKY HEADER) -->
+    <header id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-transparent text-white py-5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#pocetna" class="flex items-center gap-2.5 group">
+                <span class="w-10 h-10 rounded-full border-2 border-gold flex items-center justify-center text-gold font-serif text-xl font-bold group-hover:bg-gold group-hover:text-white transition-colors">
+                    S
+                </span>
+                <span class="font-serif text-2xl font-bold tracking-wide">Vila <span class="text-gold">Sadik</span></span>
+            </a>
+
+            <!-- Desktop Navigacija -->
+            <nav class="hidden md:flex items-center space-x-7 text-sm font-medium tracking-wider uppercase">
+                <a href="#pocetna" class="hover:text-gold transition-colors">Početna</a>
+                <a href="#o-nama" class="hover:text-gold transition-colors">O nama</a>
+                <a href="#sadrzaji" class="hover:text-gold transition-colors">Sadržaji</a>
+                <a href="#galerija" class="hover:text-gold transition-colors">Galerija</a>
+                <a href="#lokacija" class="bg-gold hover:bg-gold-hover text-white px-5 py-2.5 rounded-full transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                    Lokacija &amp; Kontakt
+                </a>
+            </nav>
+
+            <!-- Mobilni meni dugme -->
+            <button id="mobile-menu-btn" aria-label="Otvori meni" class="md:hidden text-2xl p-2 focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobilni Dropdown Meni -->
+        <div id="mobile-menu" class="hidden md:hidden bg-forest-dark/95 backdrop-blur-md text-white px-6 py-6 shadow-xl border-t border-white/10">
+            <div class="flex flex-col space-y-4 text-center text-base font-medium">
+                <a href="#pocetna" class="mobile-link py-2 hover:text-gold transition-colors">Početna</a>
+                <a href="#o-nama" class="mobile-link py-2 hover:text-gold transition-colors">O nama</a>
+                <a href="#sadrzaji" class="mobile-link py-2 hover:text-gold transition-colors">Sadržaji</a>
+                <a href="#galerija" class="mobile-link py-2 hover:text-gold transition-colors">Galerija</a>
+                <a href="#lokacija" class="mobile-link bg-gold hover:bg-gold-hover text-white py-3 rounded-full transition-colors mt-2">
+                    Lokacija &amp; Kontakt
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SEKCIJA -->
+    <section id="pocetna" class="relative h-screen min-h-[620px] flex items-center justify-center overflow-hidden">
+        <!-- Pozadinska slika: zračni snimak vile, bazena i rijeke Vrbas -->
+        <div class="absolute inset-0 z-0">
+            <img src="watermarked_img_15330321337448444931.jpg"
+                 alt="Vila Sadik - zračni pogled na A-frame vilu, bazen i rijeku Vrbas"
+                 onerror="this.src='https://placehold.co/1920x1080/1c252c/f9f8f6?text=Vila+Sadik+uz+rijeku+Vrbas'"
+                 class="w-full h-full object-cover hero-bg">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/45 to-forest-dark/80"></div>
+        </div>
+
+        <!-- Hero Sadržaj -->
+        <div class="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
+            <p class="text-gold uppercase tracking-[0.25em] text-xs sm:text-sm font-semibold mb-4">
+                <i class="fa-solid fa-water mr-2"></i>Uz rijeku Vrbas &bull; Babin Potok, Donji Vakuf
+            </p>
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold leading-tight mb-6 drop-shadow-lg">
+                Dobrodošli u <span class="italic text-gold">Vilu Sadik</span>
+            </h1>
+            <p class="text-base sm:text-xl text-gray-100 font-light max-w-2xl mx-auto mb-10 leading-relaxed drop-shadow">
+                Vaša privatna oaza mira uz rijeku Vrbas u Babinom Potoku, Donji Vakuf.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#o-nama" class="w-full sm:w-auto border border-white/70 hover:border-white hover:bg-white/15 text-white font-medium px-8 py-4 rounded-full backdrop-blur-sm transition-all text-center">
+                    Istražite vilu
+                </a>
+                <a href="#kontakt" class="w-full sm:w-auto bg-gold hover:bg-gold-hover text-white font-medium px-8 py-4 rounded-full shadow-xl transition-all transform hover:-translate-y-1 text-center">
+                    Rezervišite termin
+                </a>
+            </div>
+        </div>
+
+        <!-- Strelica za skrolovanje -->
+        <a href="#o-nama" aria-label="Skroluj na O nama" class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white/80 hover:text-gold transition-colors animate-bounce">
+            <i class="fa-solid fa-chevron-down text-2xl"></i>
+        </a>
+    </section>
+
+    <!-- 3. O NAMA SEKCIJA -->
+    <section id="o-nama" class="py-20 lg:py-28 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <!-- Slika: zalazak sunca, vila i bazen (111.png) -->
+                <div class="relative reveal">
+                    <div class="absolute -top-4 -left-4 w-32 h-32 bg-gold/20 rounded-3xl -z-0 hidden sm:block"></div>
+                    <img src="111.png"
+                         alt="Vila Sadik u zalazak sunca sa privatnim bazenom i dvorištem"
+                         onerror="this.src='https://placehold.co/900x700/1c252c/f9f8f6?text=Vila+Sadik+Bazen'"
+                         class="relative z-10 w-full h-[380px] sm:h-[480px] object-cover rounded-3xl shadow-2xl">
+                    <div class="absolute -bottom-6 -right-3 sm:right-6 z-20 bg-forest text-white p-5 rounded-2xl shadow-xl max-w-[230px] border border-gold/30">
+                        <p class="font-serif text-2xl font-bold text-gold">100% Privatnost</p>
+                        <p class="text-xs text-gray-200 mt-1">Ogromno ograđeno dvorište s bazenom uz samu obalu Vrbasa</p>
+                    </div>
+                </div>
+
+                <!-- Tekstualni opis -->
+                <div class="reveal">
+                    <span class="text-gold font-semibold uppercase tracking-widest text-xs sm:text-sm">O nama</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-forest mt-2 mb-6 leading-tight">
+                        Moderna A-frame vila tik uz smaragdni Vrbas
+                    </h2>
+                    <div class="w-20 h-1 bg-gold rounded-full mb-6"></div>
+                    <p class="text-gray-600 leading-relaxed mb-5">
+                        Smještena u prekrasnom naselju <strong>Babin Potok</strong> u Donjem Vakufu, neposredno pored rijeke <strong>Vrbas</strong>, <strong>Vila Sadik</strong> spaja šarm moderne A-frame arhitekture i toplinu netaknute prirode.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed mb-8">
+                        Gosti mogu uživati u potpunoj privatnosti ograđenog dvorišta s velikim <strong>privatnim bazenom</strong> i ležaljkama, dok najmlađe očekuje posebno uređeno <strong>dječije igralište i trambolina</strong>. Žubor rijeke Vrbas i pogled na šumovite planine čine ovo mjesto savršenim za porodični odmor, opuštanje i bijeg od gradske vreve.
+                    </p>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-5 border-t border-gray-200">
+                        <div>
+                            <i class="fa-solid fa-water-ladder text-gold text-2xl mb-2"></i>
+                            <h4 class="font-semibold text-forest text-sm">Privatni bazen</h4>
+                        </div>
+                        <div>
+                            <i class="fa-solid fa-water text-gold text-2xl mb-2"></i>
+                            <h4 class="font-semibold text-forest text-sm">Rijeka Vrbas</h4>
+                        </div>
+                        <div>
+                            <i class="fa-solid fa-child-reaching text-gold text-2xl mb-2"></i>
+                            <h4 class="font-semibold text-forest text-sm">Igralište &amp; trambolina</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SADRŽAJI (AMENITIES) -->
+    <section id="sadrzaji" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-gold font-semibold uppercase tracking-widest text-xs sm:text-sm">Udobnost i zabava</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-forest mt-2 mb-4">Sadržaji vile</h2>
+                <div class="w-20 h-1 bg-gold rounded-full mx-auto mb-4"></div>
+                <p class="text-gray-600">Sve što vam je potrebno za savršen odmor u Babinom Potoku.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Privatni bazen -->
+                <div class="bg-cream p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-forest text-gold flex items-center justify-center text-2xl mb-6 group-hover:bg-gold group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-person-swimming"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-forest mb-2">Privatni bazen</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Veliki uređeni bazen s stepenicama, ležaljkama i potpunom privatnošću ograđenog dvorišta.</p>
+                </div>
+
+                <!-- Rijeka Vrbas -->
+                <div class="bg-cream p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-forest text-gold flex items-center justify-center text-2xl mb-6 group-hover:bg-gold group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-water"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-forest mb-2">Rijeka Vrbas (pored objekta)</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Vila se nalazi tik uz tok rijeke Vrbas – idealno za opuštanje uz zvuk vode i svjež planinski zrak.</p>
+                </div>
+
+                <!-- Dječije igralište i trambolina -->
+                <div class="bg-cream p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-forest text-gold flex items-center justify-center text-2xl mb-6 group-hover:bg-gold group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-child-reaching"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-forest mb-2">Dječije igralište i trambolina</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Siguran i zabavan kutak za najmlađe goste s toboganom, kućicom za igru i velikom trambolinom.</p>
+                </div>
+
+                <!-- Klimatizovano & Wi-Fi -->
+                <div class="bg-cream p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-forest text-gold flex items-center justify-center text-2xl mb-6 group-hover:bg-gold group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-wifi"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-forest mb-2">Klimatizovano &amp; Wi-Fi</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Moderna klimatizacija za ugodan boravak u svakom godišnjem dobu i besplatan brzi Wi-Fi internet.</p>
+                </div>
+
+                <!-- Privatni parking -->
+                <div class="bg-cream p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-forest text-gold flex items-center justify-center text-2xl mb-6 group-hover:bg-gold group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-square-parking"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-forest mb-2">Privatni parking</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Osiguran i prostran besplatan parking za vozila odmah pored ulaza u vilu.</p>
+                </div>
+
+                <!-- Roštilj i terasa -->
+                <div class="bg-cream p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-forest text-gold flex items-center justify-center text-2xl mb-6 group-hover:bg-gold group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-fire-burner"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-forest mb-2">Roštilj i terasa</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Uređena terasa i prostor za roštilj idealni za porodične ručkove i večernja druženja pored bazena.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. GALERIJA (3 STVARNE SLIKE + LIGHTBOX) -->
+    <section id="galerija" class="py-20 lg:py-28 bg-forest text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="text-gold font-semibold uppercase tracking-widest text-xs sm:text-sm">Autentični prizori</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold mt-2 mb-4">Galerija fotografija</h2>
+                <div class="w-20 h-1 bg-gold rounded-full mx-auto mb-4"></div>
+                <p class="text-gray-300">Kliknite na bilo koju fotografiju za uvećani prikaz.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Slika 1: Zračni snimak -->
+                <div class="group relative overflow-hidden rounded-3xl cursor-pointer shadow-xl reveal h-80 sm:h-96"
+                     onclick="openLightbox('watermarked_img_15330321337448444931.jpg', 'Vila Sadik – zračni pogled na bazen, igralište i rijeku Vrbas')">
+                    <img src="watermarked_img_15330321337448444931.jpg"
+                         alt="Zračni pogled na Vilu Sadik i rijeku Vrbas"
+                         onerror="this.src='https://placehold.co/800x600/141a20/c87d55?text=Vila+Sadik+Vrbas'"
+                         class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-90 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                        <div>
+                            <p class="text-white font-semibold"><i class="fa-solid fa-expand mr-2 text-gold"></i>Pogled na Vrbas i bazen</p>
+                            <p class="text-gray-300 text-xs mt-1">Kompletan kompleks iz zraka</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slika 2: Zalazak sunca i bazen (111.png) -->
+                <div class="group relative overflow-hidden rounded-3xl cursor-pointer shadow-xl reveal h-80 sm:h-96"
+                     onclick="openLightbox('111.png', 'Vila Sadik – čaroban zalazak sunca pored bazena')">
+                    <img src="111.png"
+                         alt="Vila Sadik u zalazak sunca"
+                         onerror="this.src='https://placehold.co/800x600/141a20/c87d55?text=Bazen+Zalazak+Sunca'"
+                         class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-90 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                        <div>
+                            <p class="text-white font-semibold"><i class="fa-solid fa-expand mr-2 text-gold"></i>Zalazak sunca &amp; bazen</p>
+                            <p class="text-gray-300 text-xs mt-1">Privatno dvorište i ležaljke</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slika 3: Fasada i natpis Vila Sadik (222.png) -->
+                <div class="group relative overflow-hidden rounded-3xl cursor-pointer shadow-xl reveal h-80 sm:h-96"
+                     onclick="openLightbox('222.png', 'Vila Sadik – prepoznatljiva A-frame arhitektura i ulaz')">
+                    <img src="222.png"
+                         alt="Fasada i natpis Vila Sadik"
+                         onerror="this.src='https://placehold.co/800x600/141a20/c87d55?text=Vila+Sadik+Logo'"
+                         class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-90 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                        <div>
+                            <p class="text-white font-semibold"><i class="fa-solid fa-expand mr-2 text-gold"></i>A-frame fasada</p>
+                            <p class="text-gray-300 text-xs mt-1">Prepoznatljivi znak Vila Sadik</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. LOKACIJA I KONTAKT -->
+    <section id="lokacija" class="py-20 lg:py-28 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-gold font-semibold uppercase tracking-widest text-xs sm:text-sm">Pronađite nas</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-forest mt-2 mb-4">Lokacija i Kontakt</h2>
+                <div class="w-20 h-1 bg-gold rounded-full mx-auto mb-4"></div>
+                <p class="text-gray-600">Pošaljite upit za slobodne termine ili nas posjetite u Babinom Potoku.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                <!-- Info kartica + Google Mapa -->
+                <div class="space-y-8 reveal">
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-forest/10 text-forest flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-serif font-bold text-lg text-forest">Adresa</h4>
+                                <p class="text-gray-600 text-sm">Babin Potok, Donji Vakuf, BiH &ndash; uz rijeku Vrbas</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-forest/10 text-forest flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-serif font-bold text-lg text-forest">Telefon / Viber / WhatsApp</h4>
+                                <a href="tel:+38761123456" class="text-gray-600 hover:text-gold text-sm transition-colors">+387 61 123 456</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-forest/10 text-forest flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-serif font-bold text-lg text-forest">E-mail</h4>
+                                <a href="mailto:info@vilasadik.ba" class="text-gray-600 hover:text-gold text-sm transition-colors">info@vilasadik.ba</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Google Maps Iframe -->
+                    <div class="overflow-hidden rounded-3xl shadow-md border border-gray-200 h-72 sm:h-80 bg-gray-200">
+                        <iframe
+                            title="Lokacija Vila Sadik - Babin Potok, Donji Vakuf"
+                            src="https://www.google.com/maps?q=Babin+Potok,+Donji+Vakuf,+Bosnia+and+Herzegovina&output=embed"
+                            class="w-full h-full border-0"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Kontakt Forma -->
+                <div id="kontakt" class="bg-white p-8 sm:p-10 rounded-3xl shadow-xl border border-gray-100 reveal">
+                    <h3 class="font-serif text-2xl font-bold text-forest mb-2">Pošaljite upit za rezervaciju</h3>
+                    <p class="text-gray-500 text-sm mb-6">Odgovorit ćemo vam u najkraćem mogućem roku.</p>
+
+                    <form id="contact-form" class="space-y-5">
+                        <div>
+                            <label for="ime" class="block text-sm font-medium text-gray-700 mb-1.5">Ime i prezime</label>
+                            <input type="text" id="ime" required placeholder="Vaše ime i prezime"
+                                   class="w-full px-4 py-3 rounded-xl bg-cream border border-gray-200 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-1.5">E-mail adresa</label>
+                                <input type="email" id="email" required placeholder="primjer@email.com"
+                                       class="w-full px-4 py-3 rounded-xl bg-cream border border-gray-200 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all">
+                            </div>
+                            <div>
+                                <label for="telefon" class="block text-sm font-medium text-gray-700 mb-1.5">Broj telefona</label>
+                                <input type="tel" id="telefon" placeholder="+387 6x xxx xxx"
+                                       class="w-full px-4 py-3 rounded-xl bg-cream border border-gray-200 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="dolazak" class="block text-sm font-medium text-gray-700 mb-1.5">Datum dolaska</label>
+                                <input type="date" id="dolazak"
+                                       class="w-full px-4 py-3 rounded-xl bg-cream border border-gray-200 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all">
+                            </div>
+                            <div>
+                                <label for="gosti" class="block text-sm font-medium text-gray-700 mb-1.5">Broj gostiju</label>
+                                <select id="gosti"
+                                        class="w-full px-4 py-3 rounded-xl bg-cream border border-gray-200 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all">
+                                    <option value="1-2">1 - 2 osobe</option>
+                                    <option value="3-4">3 - 4 osobe</option>
+                                    <option value="5-6">5 - 6 osoba</option>
+                                    <option value="7+">Više od 6 osoba</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="poruka" class="block text-sm font-medium text-gray-700 mb-1.5">Poruka / dodatna pitanja</label>
+                            <textarea id="poruka" rows="4" required placeholder="Napišite željene datume ili dodatne napomene..."
+                                      class="w-full px-4 py-3 rounded-xl bg-cream border border-gray-200 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all resize-none"></textarea>
+                        </div>
+
+                        <button type="submit"
+                                class="w-full bg-forest hover:bg-forest-dark text-white font-semibold py-4 rounded-xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                            <i class="fa-regular fa-paper-plane"></i> Pošalji upit
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer class="bg-forest-dark text-white py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <a href="#pocetna" class="font-serif text-2xl font-bold tracking-wide">
+                    Vila <span class="text-gold">Sadik</span>
+                </a>
+                <p class="text-gray-400 text-xs mt-1">Babin Potok, Donji Vakuf &bull; uz rijeku Vrbas, Bosna i Hercegovina</p>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <a href="#" aria-label="Instagram" class="w-10 h-10 rounded-full bg-white/5 hover:bg-gold flex items-center justify-center transition-colors">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="#" aria-label="Facebook" class="w-10 h-10 rounded-full bg-white/5 hover:bg-gold flex items-center justify-center transition-colors">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="tel:+38761123456" aria-label="Telefon" class="w-10 h-10 rounded-full bg-white/5 hover:bg-gold flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-phone"></i>
+                </a>
+            </div>
+
+            <p class="text-gray-400 text-xs text-center md:text-right">
+                &copy; <span id="year"></span> Vila Sadik, Donji Vakuf. Sva prava zadržana.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal za Galeriju -->
+    <div id="lightbox" class="fixed inset-0 z-[100] hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+        <button onclick="closeLightbox()" aria-label="Zatvori" class="absolute top-6 right-6 text-white/80 hover:text-gold text-4xl transition-colors">
+            &times;
+        </button>
+        <div class="max-w-5xl w-full text-center">
+            <img id="lightbox-img" src="" alt="Uvećana slika" class="max-h-[82vh] w-auto mx-auto rounded-2xl shadow-2xl">
+            <p id="lightbox-caption" class="text-white/90 font-serif text-lg mt-4"></p>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notifikacija -->
+    <div id="toast" class="fixed bottom-6 right-6 z-[110] hidden bg-forest text-white px-6 py-4 rounded-2xl shadow-2xl border-l-4 border-gold flex items-center gap-3 max-w-sm">
+        <i class="fa-solid fa-circle-check text-gold text-2xl"></i>
+        <div>
+            <h5 class="font-semibold text-sm">Upit uspješno poslan!</h5>
+            <p class="text-xs text-gray-200 mt-0.5">Hvala vam što ste kontaktirali Vilu Sadik. Javit ćemo vam se uskoro.</p>
+        </div>
+    </div>
+
+    <!-- JavaScript logika -->
+    <script>
+        // Trenutna godina u footeru
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Promjena stila navigacije pri skrolovanju
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) {
+                navbar.classList.add('bg-forest/95', 'backdrop-blur-md', 'shadow-lg', 'py-3');
+                navbar.classList.remove('bg-transparent', 'py-5');
+            } else {
+                navbar.classList.remove('bg-forest/95', 'backdrop-blur-md', 'shadow-lg', 'py-3');
+                navbar.classList.add('bg-transparent', 'py-5');
+            }
+        });
+
+        // Mobilni meni toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                const icon = mobileBtn.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-xmark');
+            });
+        });
+
+        // Reveal animacije pri skrolovanju
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Lightbox funkcije
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+
+        function openLightbox(src, caption) {
+            lightboxImg.src = src;
+            lightboxCaption.textContent = caption;
+            lightbox.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+                closeLightbox();
+            }
+        });
+
+        // Obrada forme sa custom Toast porukom
+        const contactForm = document.getElementById('contact-form');
+        const toast = document.getElementById('toast');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            contactForm.reset();
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4500);
+        });
+    </script>
+</body>
+</html>
